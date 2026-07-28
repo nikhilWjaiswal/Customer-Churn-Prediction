@@ -75,3 +75,86 @@ Customer-Churn-Prediction/
    poetry install
 ```
 3. Place the dataset at:
+Dataset source: [Kaggle – Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+
+## Usage
+
+Run all commands from the project root.
+
+**Train pipeline and generate artifacts**
+```bash
+poetry run python main.py --train
+```
+
+**Evaluate saved model on the test set**
+```bash
+poetry run python main.py --evaluate
+```
+
+**Predict a single customer**
+```bash
+poetry run python main.py --predict --customer-json '{"gender":"Female","SeniorCitizen":0,"Partner":"Yes","Dependents":"No","tenure":12,"PhoneService":"Yes","MultipleLines":"No","InternetService":"DSL","OnlineSecurity":"Yes","OnlineBackup":"No","DeviceProtection":"No","TechSupport":"No","StreamingTV":"No","StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes","PaymentMethod":"Electronic check","MonthlyCharges":60.5,"TotalCharges":726.0}'
+```
+
+**Predict on a batch CSV**
+```bash
+poetry run python main.py --predict --input-csv data/processed/churn_clean.csv --output-csv outputs/reports/batch_predictions.csv
+```
+
+**Launch the dashboard**
+```bash
+poetry run streamlit run dashboard/app.py
+```
+
+## Results
+
+Cross-validation results are saved to `outputs/reports/cv_results.csv`:
+
+- `model`
+- `cv_f1`
+- `cv_roc_auc`
+
+Test-set metrics are saved to `outputs/reports/test_metrics.json`:
+
+- Accuracy
+- Precision
+- Recall
+- F1
+- ROC AUC
+
+### Model Comparison
+
+| Model                | CV F1 | CV ROC AUC |
+|-----------------------|------:|-----------:|
+| Logistic Regression    | *generated at runtime* | *generated at runtime* |
+| Decision Tree           | *generated at runtime* | *generated at runtime* |
+| Random Forest           | *generated at runtime* | *generated at runtime* |
+
+*Populate this table after running `--train`; values are written to `outputs/reports/cv_results.csv`.*
+
+## Screenshots
+
+| Dashboard Home | Model Performance | Prediction |
+|---|---|---|
+| *placeholder* | *placeholder* | *placeholder* |
+
+## Future Improvements
+
+- Calibrated probabilities and threshold tuning
+- Drift monitoring and scheduled retraining
+- Explainability with SHAP
+- API deployment for real-time scoring
+
+## Tech Stack
+
+- **Language:** Python 3.11
+- **Data:** Pandas, NumPy
+- **ML:** scikit-learn
+- **Visualization:** Matplotlib, Seaborn, Plotly
+- **Dashboard:** Streamlit
+- **Dependency management:** Poetry
+- **Testing:** Pytest
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

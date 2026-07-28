@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.idea/
+.vscode/
+
+data/raw/Telco-Customer-Churn.csv
+models/churn_model.joblib
+outputs/figures/*.png
+outputs/reports/*.csv
+outputs/reports/*.json
+outputs/reports/*.txt
+
